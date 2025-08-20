@@ -1,0 +1,290 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* ------------------------------------------------------------------------- */
+
+.strtbox{
+   position: fixed;
+   /* border: 1px solid red;  */
+   background: rgb(0, 0, 0,.5);
+   /* width: 100vw;
+   height: 100vh; */
+   left: 0;
+   right: 0;
+   top: 70px;
+   bottom: 35px;
+   z-index: 9999;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+
+main{
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+
+ .checkbttn{
+    border: 4px solid rgb(145, 145, 145);
+    box-shadow: 0 0 10px rgba(189, 189, 189, 0.8);
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgb(0, 0, 0, .8);
+    color: white;
+    font-size: 80px;
+    cursor: pointer;
+    transition: transform 0.3s ease, font-size 0.3s ease;
+}
+.checkbttn:hover{
+    transform: scale(1.1);    
+}
+
+/* ------------------------------------------------------------------- */
+.wprk-area{
+    height: 100vh;
+    width: 100vw;
+    overflow-x: hidden;
+}
+
+.head{
+    /* border: 1px solid red; */
+    background-color: #3f78b0;
+    height: 10vh;
+    width: 100%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+
+}
+
+main{
+    /* border: 1px solid red; */
+    background: radial-gradient(rgb(62, 62, 62), black);
+    color: white;
+    height: 85vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+
+}
+
+.speedometerbox{
+    /* border: .5px solid white; */
+    width: 900px;
+    height: 420px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.fullbox{
+  /* border: .5px solid rgb(242, 130, 130);  */
+  width: 350px;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+   
+}
+
+.speedometer{
+    /* border: .5px solid white; */
+    position: relative;
+    width: 350px;
+    height: 265px;
+    overflow: hidden;
+}
+
+.dial{
+    position: relative;
+    border: 10px solid rgb(162, 162, 161);
+    width: 100%;
+    height: 350px;
+    border-radius: 175px;
+    overflow: hidden;
+    display: flex;
+    align-items: start;
+    justify-content: center;
+}
+
+.needle{
+    position: absolute;
+    background: red;
+    width: 5px;
+    height: 50%;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    transform: rotate(-120deg);
+    transition: transform 0.3s ease-in-out;
+}
+
+
+.dilnumber{
+    width: 100%;
+    height: 100%;
+    border-radius: 175px;
+    pointer-events: none;
+}
+
+.dilnumber span{
+    position: absolute;
+    left: 46%;
+    bottom: 48%;
+    transform: rotate(calc(-123deg + var(--i)*30.5deg)) translateY(-140px) rotate(calc(123deg - var(--i)*30.5deg));
+    transform-origin: bottom center;
+    font-size: 18px;
+    color: rgb(255, 255, 255);
+}
+
+
+.output {
+    /* border: .5px solid white; */
+    width: 900px;
+    height: 100px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+}
+
+.msg{
+    /* border: 5px solid rgb(250, 250, 0);  */
+    width: 100%;
+    height: 150px;
+    display: none;
+    color: white;
+}
+.msg h2{
+    text-align: center;
+    line-height: 150px;
+    
+}
+
+
+.resultinputbox{
+   /* border: .5px solid rgb(250, 250, 0);  */
+    width: 350px;
+    height: 100px;
+
+}
+#upinputbox, #downinputbox{
+   /* border: 5px solid rgb(250, 37, 0);  */
+    width: 350px;
+    height: 100px;
+    display: none;
+
+}
+
+.resulthead{
+   /* border: .5px solid rgb(0, 250, 29);  */
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.resulthead h2{
+    font-weight: 300;
+}
+.outputresult{
+    /* border: .5px solid rgb(208, 0, 250); */
+    height: 60%; 
+    font-size: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(200, 200, 200);
+}
+
+
+.dishead{
+    color: rgb(0, 0, 0);
+    text-align: center;
+
+}
+.discription{
+    color: rgb(95, 95, 95);
+    text-align: center;
+}
+
+.foot{
+    /* border: 1px solid red; */
+    background-color: #3f78b0;
+    height: 5vh;
+    width: 100%;  
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+
+
+
+
+
+@media(max-width: 600px){
+
+.head{
+    font-size: 12px;
+}
+.output {
+    display: none;
+}
+
+.fullbox{
+    margin-top: 50px;
+}
+.resultinputbox{
+    margin-top: 30px;
+}
+
+
+.speedometerbox{
+    flex-direction: column;
+    width: 100%;
+    height: 1500px;
+    overflow-y: scroll;
+}
+
+
+.foot{
+    font-size: 12px;
+    text-align: center;
+}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
